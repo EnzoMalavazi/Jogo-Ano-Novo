@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+       <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a0b17">
+    <meta name="description" content="Hitster Online: um jogo musical para desafiar sua memória e criar uma linha do tempo de hits.">
+      <title>Hitster Online | Lobby</title>
+    <link rel="stylesheet" href="./style/style.css">
+    
+</head>
+
+<body>
+    <div class="page">
+        <div class="app-shell">
+
+            <header class="topbar">
+                <a href="./index.html" class="brand">
+                    <strong>HITSTER ONLINE</strong>
+                </a>
+                <span>LOBBY DA PARTIDA</span>
+            </header>
+
+            <main class="lobby-main">
+
+                <h1>Prepare sua partida!</h1>
+                <p>Crie uma sala ou entre com seus amigos.</p>
+
+                <div class="lobby-grid">
+
+                    <section class="lobby-box">
+                        <h2>Criar sala</h2>
+                        <p>
+                            Abra uma sala para controlar
+                            o jogo pela TV.
+                        </p>
+
+                        <button id="createRoom" type="button">
+                            Criar sala
+                        </button>
+                    </section>
+
+                    <section class="lobby-box">
+                        <h2>Entrar na sala</h2>
+
+                        <label for="playerName">
+                            Seu nome
+                        </label>
+
+                        <input
+                            id="playerName"
+                            type="text"
+                            placeholder="Digite seu nome"
+                            maxlength="24"
+                        >
+
+                        <label for="roomCodeInput">
+                            Código da sala
+                        </label>
+
+                        <input
+                            id="roomCodeInput"
+                            type="text"
+                            placeholder="Cole o código da sala"
+                        >
+
+                        <button id="joinRoom" type="button">
+                            Entrar como jogador
+                        </button>
+                    </section>
+
+                </div>
+
+                <p id="lobbyStatus" role="status"></p>
+
+            </main>
+
+        </div>
+    </div>
+
+    <script type="module" src="./js/lobby.js"></script>
+</body>
+</html>

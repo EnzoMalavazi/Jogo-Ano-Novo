@@ -1,18 +1,59 @@
 <!doctype html>
-<html>
-    <head>
-        <title>Hitster user</title>
-        <!--script link-->
-        <link rel="stylesheet" href="./style/style.css">
-    </head>
-    <body>
-        <header>
-            <h2 id="rounds">Rodada</h2>     <p id="points">pontos</p>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a0b17">
+    <title>Hitster Online | Jogador</title>
+    <link rel="stylesheet" href="./style/style.css">
+    
+    <!-- Seu JavaScript do jogador será incluído aqui quando estiver pronto. -->
+</head>
+<body class="page page--player">
+    <div class="ambient-glow ambient-glow--pink" aria-hidden="true"></div>
+    <div class="ambient-glow ambient-glow--blue" aria-hidden="true"></div>
+
+    <div class="app-shell">
+        <header class="topbar">
+            <a class="brand" href="./index.html" aria-label="Hitster Online — início">
+                <span class="brand__icon"><img src="./img/Disco.png" alt=""></span>
+                <span class="brand__text">HITSTER <span>ONLINE</span></span>
+            </a>
+            <div class="topbar__right topbar__right--player">
+                <div class="stat-pill"><span>RODADA</span><strong id="rounds">01</strong></div>
+                <div class="stat-pill stat-pill--points"><span>SEUS PONTOS</span><strong id="points">0</strong></div>
+            </div>
         </header>
-        <label for="song_name">Nome da música</label>
-        <input type="text" name="song_name" id="song_name" placeholder="Digite seu palpite">
-        <label for="year">Onde ela se encaixa?</label>
-        <input type="text" name="year" id="year">
-        <button id="send" onclick="">Enviar palpite</button>
-    </body>
+
+        <main class="player-main">
+            <div class="player-intro"><span class="eyebrow"><span class="eyebrow__dot"></span> SUA VEZ DE BRILHAR</span><h1>Qual é esse <span class="gradient-text">hit?</span></h1><p>Ouça com atenção e mande seu melhor palpite!</p></div>
+
+            <section class="panel listening-panel" aria-label="Música da rodada">
+                <div class="listening-panel__disc" aria-hidden="true">♪</div>
+                <div><span class="eyebrow">TOQUE AÍ, DJ!</span><h2>Escute a música</h2><p>O áudio será reproduzido pelo anfitrião durante a rodada.</p></div>
+                <div class="listening-panel__waves" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+            </section>
+
+            <section class="panel guess-panel" aria-labelledby="guess-title">
+                <div class="guess-panel__heading"><span class="eyebrow">ENVIE SUA RESPOSTA</span><h2 id="guess-title">Faça seu palpite</h2></div>
+                <div class="field"><label for="song_name">Nome da música</label><input type="text" name="song_name" id="song_name" placeholder="Ex.: Billie Jean" autocomplete="off"><span class="field__hint">Reconheceu a música? Digite o nome dela.</span></div>
+                <div class="field"><label for="guessPosition">
+    Onde ela se encaixa?
+</label>
+
+<select id="guessPosition" name="guessPosition">
+    <option value="">Aguardando rodada...</option>
+</select>><span class="field__hint">Indique o ano ou a posição que você acredita ser correta.</span></div>
+                <!-- Mantido o id e onclick vazio para você implementar o envio depois. -->
+                <button id="sendGuess" class="button button--primary button--full" type="button">Enviar palpite <span aria-hidden="true">→</span></button>
+                <p class="panel__footnote">O botão ainda não envia respostas: você vai conectar isso ao JS e Firebase.</p>
+            </section>
+            <p class="player-tip">✦ <strong>Dica:</strong> Pense em quando você ouviu esse hit pela primeira vez!</p>
+        </main>
+
+        <footer class="site-footer"><span>HITSTER ONLINE · ÁREA DO JOGADOR</span><a href="./host.html">VER PAINEL DA TV →</a></footer>
+    </div>
+
+    <script type="module" src="./js/user-room.js"></script>
+</body>
 </html>

@@ -1,48 +1,86 @@
 <!doctype html>
-<html>
-    <head>
-        <title>Hitster</title>
-        <!--script link-->
-        <link rel="stylesheet" href="./style/style.css">
-    </head>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a0b17">
+    <title>Hitster Online | Painel do anfitrião</title>
+    <link rel="stylesheet" href="./style/style.css">
+    <!-- Mantém seu JavaScript atual: as cartas são criadas por renderTime(). -->
 
-    <body>
-      
-        <header>
-            
-            <div id="upside">
-            <img src="./img/disco.png" alt="Disco icon" width="100px">
-            <h2>HITSTER ONLINE</h2>         <p id="rounds">rodada</p>
-            </div>
-            
-            <h4>Linha do tempo</h4>
-            <div id="timeline">
-                <div class = 'musicard'><!--here will be the grid to present the music cards-->
-                    <div id="card" class="card">
-                        <img src="./img/song.png" alt="song_icon" width="30px">
-                        <h3>song name</h3>
-                        <p>song year</p>
-                    </div>
-                      <div id="card" class="card">
-                        <img src="./img/song.png" alt="song_icon" width="30px">
-                        <h3>song name</h3>
-                        <p>song year</p>
-                    </div>
-                    
-                    <div id="card" class="card">
-                        <img src="./img/song.png" alt="song_icon" width="30px">
-                        <h3>song name</h3>
-                        <p>song year</p>
-                    </div>
-                    
-                </div>
-            </div>
+</head>
+<body class="page page--host">
+    <div class="ambient-glow ambient-glow--pink" aria-hidden="true"></div>
+    <div class="ambient-glow ambient-glow--blue" aria-hidden="true"></div>
 
+    <div class="app-shell">
+        <header class="topbar">
+            <a class="brand" href="./index.html" aria-label="Hitster Online — início">
+                <span class="brand__icon"><img src="./img/Disco.png" alt=""></span>
+                <span class="brand__text">HITSTER <span>ONLINE</span></span>
+            </a>
+                    <p id="roomInfo" role="status"></p>
+
+        <a id="shareRoomLink" href="./lobby.html">
+            Convidar jogadores
+        </a>
+
+<div id="resultsPanel"></div>
+            <div class="topbar__right">
+                <span class="live-status"><span class="live-status__dot"></span> PAINEL DA PARTIDA</span>
+                <div class="stat-pill"><span>RODADA</span><strong id="rounds">01</strong></div>
+            </div>
         </header>
-        <h4>Palpites recebidos</h4>
-        <section id="palpites">
 
-        </section>
-        <button id="revelar" onclick="">Revelar resultados</button>
-    </body>
+        <main class="host-layout">
+            <section class="panel timeline-panel" id="timeline" aria-labelledby="timeline-title">
+                <div class="panel__topline"><span class="eyebrow">O DESAFIO DE HOJE</span><span class="panel__decor" aria-hidden="true">♪ ♫ ♪</span></div>
+                <h1 id="timeline-title">Linha do <span class="gradient-text">tempo</span></h1>
+                <p class="panel__description">Cada hit tem seu lugar na história. Descubra a ordem das músicas!</p>
+
+                <div class="timeline-ruler" aria-hidden="true">
+                    <span>MAIS ANTIGA</span><span class="timeline-ruler__line"></span><span>MAIS RECENTE</span>
+                </div>
+
+                <!-- IMPORTANTE: sem cartas fixas. Seu host.js já cria .card dentro de .musicard. -->
+                <div class="musicard" aria-live="polite"></div>
+
+                <div class="timeline-hint"><span aria-hidden="true">✦</span> Os hits da linha do tempo aparecem aqui conforme a partida evolui.</div>
+            </section>
+
+            <aside class="host-sidebar" aria-label="Informações da rodada">
+                <section class="panel song-panel">
+                    <span class="eyebrow">MÚSICA DA RODADA</span>
+                    <div class="song-panel__body">
+                        <span class="song-panel__icon" aria-hidden="true">♫</span>
+                        <div><h2>Prepare os ouvidos!</h2><p>A reprodução de áudio será conectada nas próximas etapas.</p></div>
+                    </div>
+                    <div class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                </section>
+
+                <section class="panel guesses-panel">
+                    <div class="guesses-panel__header"><div><span class="eyebrow">PARTICIPANTES</span><h2>Palpites recebidos</h2></div><span class="guesses-panel__symbol" aria-hidden="true">★</span></div>
+                    <div class="guesses-list" id="roomPlayers"></div>
+                    <section id="palpites" class="guesses-list" aria-label="Lista de palpites"></section>
+                    <button id="startRound" type="button">
+                        Iniciar rodada
+                    </button>
+
+                    <!-- Seu botão existente de revelar resultados -->
+                    <button id="revealResults" type="button">
+                        Revelar resultados
+                    </button>
+
+                    <button id="nextRound" type="button">
+                        Próxima rodada
+                    </button>
+                </section>
+            </aside>
+        </main>
+
+        <footer class="site-footer"><span>HITSTER ONLINE · PAINEL DO ANFITRIÃO</span><a href="./user.html">VER TELA DO JOGADOR →</a></footer>
+    </div>
+        <script src="./js/songs.js"></script>
+        <script type="module" src="./js/host-room.js"></script>
+</body>
 </html>

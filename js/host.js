@@ -1,3 +1,16 @@
+import { db, auth } from "./firebase-config.js";
+
+import {
+    ref,
+    push,
+    set
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
+
+import {
+    signInAnonymously
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+
 const songs =[
   { id: 1, name: "Hound Dog", artist: "Elvis Presley", year: 1956, file: "music/001-elvis-presley-hound-dog.mp3" },
   { id: 2, name: "Johnny B. Goode", artist: "Chuck Berry", year: 1958, file: "music/002-chuck-berry-johnny-b-goode.mp3" },
@@ -56,28 +69,71 @@ const songs =[
 ];
 
 window.songs = songs;
+const time = [];
 
-console.log(songs[0]);
+function initializeTimeline(){
+  while(time.length < 3 ){
+        let card_music = Math.floor(Math.random() * songs.length); 
+        if(!time.some(song => song.name === songs[card_music].name && song.year === songs[card_music].year)){
+            time.push({ id: songs[card_music].id, name: songs[card_music].name, year: songs[card_music].year}) 
+        }   
+    }
+    time.sort((a,b) => a.year - b.year);
+    console.log(time);
+    time.forEach(song => usedSongs.add(song.id));
+    console.log(usedSongs)
+}
 
 function renderTime(){
-
     const timeline = document.querySelector('.musicard');
-    
-    for(let i = 0; i < 3; i++){
-        const div = document.createElement('div');
-        div.className = 'card';
-        const title = document.createElement('h3');
-        const p = document.createElement('p');
-        div.appendChild(title);
-        div.appendChild(p);
-        timeline.appendChild(div);        
-        let card_music = Math.floor(Math.random() * songs.length); 
-        title.textContent = songs[card_music].name;
-        p.textContent = songs[card_music].year;
-        card_music = 0;
+    timeline.replaceChildren();
+    for(let i = 0; i < time.length; i++){
+            const div = document.createElement('div');
+            div.className = 'card';
+            const title = document.createElement('h3');
+            const p = document.createElement('p');
+            div.appendChild(title);
+            div.appendChild(p);
+            timeline.appendChild(div); 
+            title.textContent = time[i].name;
+            p.textContent = time[i].year;
+    }
+    return time
 }
+let currentRound = 0;
+let currentSong = null;
+let currentStatus = 'waiting';
+const usedSongs = new Set();
+
+function startRound(){
+    // Sortear uma música ainda não utilizada e iniciar a rodada
+    const dispSongs = songs.filter(song => !usedSongs.has(song.id));
+    const nxtSong = Math.floor(Math.random() * dispSongs);
+    currentSong =  dispSongs[nxtSong]; 
+    currentRound ++;
+    currentStatus = 'collecting';
+    usedSongs.add(currentSong.id);
 }
 
+
+
+
+function sendGuess(){
+    // Receber o nome da música e a posição escolhida pelo jogador
+    return 0;
+}
+
+function revealResults(){
+    // Encerrar os palpites, verificar as respostas e calcular os pontos
+    return 0;
+}
+
+function nextRound(){ 
+    // Adicionar a música revelada à timeline e preparar a próxima rodada
+    return 0;
+}
+
+
+
+initializeTimeline();
 renderTime();
-
-
